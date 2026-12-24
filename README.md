@@ -55,7 +55,10 @@
 - My Blog - [laoazhang.cn](https://laoazhang.cn/) | [Repo ](https://github.com/laoazhang/laoazhang.github.io)(Fix my typo & send me PR)
 
 ## 📈 Activity Graph
-![laoazhang's github activity graph](https://raw.githubusercontent.com/laoazhang/laoazhang/output/github-contribution-grid-snake.svg)
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/laoazhang/laoazhang/output/github-contribution-grid-snake-dark.svg">
+  <img src="https://raw.githubusercontent.com/laoazhang/laoazhang/output/github-contribution-grid-snake.svg" alt="laoazhang's GitHub activity graph">
+</picture>
 
 
 ## 💳 Github Profile Summary Card
@@ -65,7 +68,7 @@
 
 ## 📟 GitHub Stats
 <p align="center">
-	<img src="https://github-readme-streak-stats.herokuapp.com/?user=laoazhang&theme=vue" />
+	<img src="https://streak-stats.demolab.com/?user=laoazhang&theme=vue" />
 </p>
 
 
