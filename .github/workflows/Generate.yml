@@ -1,8 +1,9 @@
-name: generate animation
+name: Weekly contribution animations
 
 on:
   schedule:
-    - cron: "0 */12 * * *"
+    # 00:05 and 12:05 in Shanghai (UTC+8)
+    - cron: "5 4,16 * * *"
   workflow_dispatch:
   push:
     branches: [master]
@@ -29,6 +30,22 @@ jobs:
           outputs: |
             dist/github-contribution-grid-snake.svg
             dist/github-contribution-grid-snake-dark.svg?palette=github-dark
+
+      - name: Render the weekly rotation and select today's animation
+        env:
+          GH_TOKEN: ${{ github.token }}
+        shell: bash
+        run: |
+          gh api graphql -F login="$GITHUB_REPOSITORY_OWNER" -f query='
+            query($login: String!) {
+              user(login: $login) {
+                contributionsCollection {
+                  contributionCalendar {
+                    weeks { contributionDays { weekday contributionCount contributionLevel } }
+                  }
+                }
+              }
+            }' | python3 .github/scripts/weekly.py
 
       - name: Publish SVGs to the output branch
         uses: crazy-max/ghaction-github-pages@80cf0dddcbee30a0e5f9da6af0402c3aef8d1856 # v5.1.0
